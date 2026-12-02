@@ -1,3 +1,6 @@
+const API_URL =
+"https://lotto-max-api.shalashprakash.workers.dev";
+
 function saveLuckyNumbers() {
 
     const nums =
@@ -13,39 +16,51 @@ function saveLuckyNumbers() {
     alert("Lucky numbers saved!");
 }
 
-function loadData() {
+async function loadData() {
 
-    document.getElementById("hot4").innerHTML = `
-        <div class="ball">8</div>
-        <div class="ball">20</div>
-        <div class="ball">33</div>
-        <div class="ball">47</div>
-    `;
+    const response =
+        await fetch(API_URL);
 
-    document.getElementById("hot10").innerHTML =
-        "8, 20, 33, 47, 11, 24, 28, 31, 42, 44";
+    const data =
+        await response.json();
 
-    document.getElementById("cold10").innerHTML =
-        "2, 5, 12, 15, 17, 19, 26, 35, 39, 50";
+    document.getElementById(
+        "hot4"
+    ).innerHTML = data.hot4
+        .map(n =>
+          `<div class="ball">${n.number}</div>`
+        )
+        .join("");
 
-    document.getElementById("tickets").innerHTML = `
-        <div class="ticket">
-            8 - 20 - 33 - 47 - 11 - 28 - 42
-        </div>
+    document.getElementById(
+        "hot10"
+    ).innerHTML = data.hot10
+        .map(n =>
+          `${n.number} (${n.count})`
+        )
+        .join("<br>");
 
-        <div class="ticket">
-            8 - 20 - 33 - 47 - 4 - 18 - 51
-        </div>
+    document.getElementById(
+        "cold10"
+    ).innerHTML = data.cold10
+        .map(n =>
+          `${n.number} (${n.count})`
+        )
+        .join("<br>");
 
-        <div class="ticket">
-            8 - 20 - 33 - 47 - 9 - 22 - 44
-        </div>
-    `;
+    document.getElementById(
+        "tickets"
+    ).innerHTML = data.tickets
+        .map(ticket =>
+          `<div class="ticket">${ticket.join(" - ")}</div>`
+        )
+        .join("");
 }
 
-if ('serviceWorker' in navigator) {
+if ("serviceWorker" in navigator) {
+
     navigator.serviceWorker.register(
-        '/lotto-max-analyzer/service-worker.js'
+        "/lotto-max-analyzer/service-worker.js"
     );
 }
 

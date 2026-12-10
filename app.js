@@ -39,6 +39,11 @@ async function loadData() {
 `;
     
     document.getElementById(
+  "recommended"
+).innerHTML =
+  data.tickets[0].join(" - ");
+    
+    document.getElementById(
         "hot4"
     ).innerHTML = data.hot4
         .map(n =>

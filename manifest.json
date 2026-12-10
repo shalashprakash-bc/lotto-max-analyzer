@@ -1,7 +1,8 @@
 {
   "name":"Lotto Max Analyzer",
   "short_name":"LottoMax",
-  "start_url":"/",
+  "start_url": "/lotto-max-analyzer/",
+  "scope": "/lotto-max-analyzer/",
   "display":"standalone",
   "background_color":"#0f172a",
   "theme_color":"#0f172a",

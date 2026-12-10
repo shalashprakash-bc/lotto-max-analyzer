@@ -78,7 +78,7 @@ async function loadData() {
  "❄️🔥 Hot + Cold Ticket"
 }
         </strong>
-
+        
         <br><br>
 
         ${ticket.join(" - ")}

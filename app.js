@@ -25,6 +25,20 @@ async function loadData() {
         await response.json();
 
     document.getElementById(
+  "stats"
+).innerHTML = `
+  <strong>Draws Analyzed:</strong>
+  ${data.drawsAnalyzed}
+
+  <br><br>
+
+  <strong>Updated:</strong>
+  ${new Date(
+     data.updated
+  ).toLocaleString()}
+`;
+    
+    document.getElementById(
         "hot4"
     ).innerHTML = data.hot4
         .map(n =>
@@ -49,12 +63,24 @@ async function loadData() {
         .join("<br>");
 
     document.getElementById(
-        "tickets"
-    ).innerHTML = data.tickets
-        .map(ticket =>
-          `<div class="ticket">${ticket.join(" - ")}</div>`
-        )
-        .join("");
+    "tickets"
+).innerHTML = data.tickets
+    .map((ticket,index) =>
+
+      `<div class="ticket">
+
+        <strong>
+          Ticket #${index + 1}
+        </strong>
+
+        <br><br>
+
+        ${ticket.join(" - ")}
+
+      </div>`
+
+    )
+    .join("");
 }
 
 if ("serviceWorker" in navigator) {

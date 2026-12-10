@@ -70,7 +70,13 @@ async function loadData() {
       `<div class="ticket">
 
         <strong>
-          Ticket #${index + 1}
+          ${
+ index === 0 ? "🔥 Hot Ticket 1" :
+ index === 1 ? "🔥 Hot Ticket 2" :
+ index === 2 ? "⚖️ Balanced Ticket 1" :
+ index === 3 ? "⚖️ Balanced Ticket 2" :
+ "❄️🔥 Hot + Cold Ticket"
+}
         </strong>
 
         <br><br>

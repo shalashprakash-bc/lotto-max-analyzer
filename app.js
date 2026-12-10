@@ -35,7 +35,10 @@ async function loadData() {
   <strong>Updated:</strong>
   ${new Date(
      data.updated
-  ).toLocaleString()}
+  ).toLocaleString('en-CA', {
+  dateStyle: 'medium',
+  timeStyle: 'short'
+})}
 `;
     
     document.getElementById(
